@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>小桌：設定 API 金鑰</title>
+<link rel="stylesheet" href="cred.css">
+</head>
+<body>
+<main>
+  <h1>設定 API 金鑰</h1>
+  <p class="reason">小桌用你自己的金鑰跟 AI 模型連線，費用由那一家直接跟你算。</p>
+  <form id="form" autocomplete="off">
+    <label for="provider">用哪一家</label>
+    <select id="provider"></select>
+    <button type="button" id="link">還沒有金鑰？打開申請網頁</button>
+    <label for="key">貼上金鑰</label>
+    <input id="key" type="password" autocomplete="off" required>
+    <button type="submit" id="save" class="primary">測試並儲存</button>
+  </form>
+  <p id="msg" class="msg" role="status"></p>
+  <p class="note">金鑰用 Windows 的加密功能存在這台電腦，只會送到你選的那一家。建議在那一家的後台設定每月花費上限。這裡不能用 Claude 訂閱（Pro、Max）登入：Anthropic 規定第三方程式要用 API 金鑰。</p>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>

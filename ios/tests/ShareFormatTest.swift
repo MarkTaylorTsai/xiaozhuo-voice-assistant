@@ -1,0 +1,20 @@
+// 跑法：cat ShareCore/ShareFormat.swift tests/ShareFormatTest.swift > /tmp/x/main.swift && swiftc /tmp/x/main.swift -o /tmp/x/t && /tmp/x/t
+func check(_ ok: Bool, _ what: String) { print((ok ? "通過  " : "失敗  ") + what); if !ok { exit(1) } }
+typealias F = ShareFormat
+check(F.cleanName("報告 final.pdf") == "報告 final.pdf", "一般檔名不變")
+check(F.cleanName("../../etc/passwd") == "passwd", "去掉路徑")
+check(F.cleanName("a\\..\\b.exe") == "b.exe", "去掉反斜線路徑")
+check(F.cleanName("..") == "檔案" && F.cleanName("") == "檔案" && F.cleanName("/") == "檔案", "空的或只有點")
+check(F.cleanName(".htaccess") == "htaccess", "開頭的點")
+check(F.cleanName("x\u{202E}gpj.exe") == "xgpj.exe", "方向字元")
+check(F.cleanName("a\nb\u{0}c.txt") == "a b c.txt", "控制字元")
+check(F.cleanName("a:b?.txt") == "a_b_.txt", "Windows 不能用的字元")
+let long = F.cleanName(String(repeating: "長", count: 300) + ".zip")
+check(long.count == 100 && long.hasSuffix(".zip"), "太長截短、副檔名留著")
+check(F.withExtension("照片", "jpg") == "照片.jpg" && F.withExtension("a.png", "jpg") == "a.png", "補副檔名")
+check(F.message(note: " 看一下 ", urls: ["https://a.tw"], texts: ["T"]) == "看一下\n\n〔分享的網址〕\nhttps://a.tw\n\n〔分享的文字〕\nT", "合成一則")
+check(F.message(note: "", urls: [], texts: []) == "", "只有檔案時沒有文字")
+check(F.summary(images: 5, files: 1, hasText: true) == "5 張圖片、1 個檔案、文字", "摘要")
+check(F.imageKind(Data([0xFF, 0xD8, 0xFF, 0xE0] + [UInt8](repeating: 0, count: 8))) == "jpg", "認得 JPG")
+check(F.imageKind(Data("0000ftypheic".utf8)) == nil, "HEIC 要轉")
+print("ShareFormat 全部通過")

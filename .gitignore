@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/dd/
+ios/build/
+*.log
+.DS_Store
+xcuserdata/
+# 個人設定、金鑰、錄音，不要進 repo
+.env*
+keys.json
+*.p8
+*.pem
+*.p12
+*.mobileprovision
+*.pcm
+*.wav
+/config.json

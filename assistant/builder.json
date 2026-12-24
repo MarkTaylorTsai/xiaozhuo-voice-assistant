@@ -1,0 +1,30 @@
+{
+  "appId": "io.github.xiaozhuo.assistant",
+  "productName": "XiaoZhuo",
+  "executableName": "XiaoZhuo",
+  "copyright": "MIT License",
+  "asar": false,
+  "npmRebuild": false,
+  "electronVersion": "43.8.10",
+  "electronDist": "node_modules/electron/dist",
+  "directories": { "output": "../dist/assistant", "buildResources": "../packaging" },
+  "files": [
+    "**/*", "!test/**", "!scripts/**", "!builder.json", "!package-lock.json",
+    "!node_modules/onnxruntime-node/bin/napi-v6/{darwin,linux}/**", "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**",
+    "!node_modules/onnxruntime-node/bin/napi-v6/win32/x64/{DirectML,dxcompiler,dxil}.dll",
+    "!node_modules/onnxruntime-web/dist/**/*.{wasm,map}", "!node_modules/@huggingface/transformers/{src,types}/**", "!node_modules/@huggingface/transformers/dist/*.web*",
+    "!node_modules/zod/src/**", "!**/*.map", "!**/*.d.ts", "!**/*.d.mts", "!**/*.d.cts", "!node_modules/.package-lock.json"
+  ],
+  "extraFiles": [
+    { "from": "../LICENSE", "to": "LICENSE-XiaoZhuo.txt" },
+    { "from": "../THIRD_PARTY_NOTICES.md", "to": "THIRD_PARTY_NOTICES.md" },
+    { "from": "../packaging/third-party-assistant.txt", "to": "third-party-licenses.txt" }
+  ],
+  "win": { "icon": "../packaging/icon.png", "target": [{ "target": "nsis", "arch": ["x64"] }] },
+  "nsis": {
+    "oneClick": false, "perMachine": false, "allowElevation": false, "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "小桌助理", "uninstallDisplayName": "小桌助理",
+    "artifactName": "XiaoZhuo-Assistant-Setup-${version}.${ext}", "runAfterFinish": true, "deleteAppDataOnUninstall": false,
+    "installerLanguages": ["zh_TW", "en_US"], "include": "../packaging/installer.nsh"
+  }
+}

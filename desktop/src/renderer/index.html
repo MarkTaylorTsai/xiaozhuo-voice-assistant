@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' jfile: data:; media-src 'self' jfile:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>小桌</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#17595a"/><path d="M18 33a13 13 0 0 1 13-13h38a13 13 0 0 1 13 13v24a13 13 0 0 1-13 13H47L30 85V70a13 13 0 0 1-12-13z" fill="#fff6e6"/><path d="M29 35h42v8h-5v16h-6V43H40v16h-6V43h-5z" fill="#17595a"/></svg><span>小桌</span></div>
+    <div class="side-label">主機</div>
+    <div id="hosts" role="listbox" aria-label="選主機"></div>
+    <div class="side-label">功能</div>
+    <nav id="nav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main id="main">
+    <header id="top"><h1 id="title"></h1><div id="topRight"></div></header>
+    <section id="view"></section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

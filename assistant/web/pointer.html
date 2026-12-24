@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>小桌游標</title>
+<style>
+html,body{margin:0;background:transparent;overflow:hidden;user-select:none}
+#all{position:relative;width:210px;height:92px}
+svg{position:absolute;left:0;top:0}
+.fx svg{left:auto;right:0;transform:scaleX(-1)} .fy svg{top:auto;bottom:0;transform:scaleY(-1)} .fx.fy svg{transform:scale(-1)}
+#tag{position:absolute;left:58px;top:44px;padding:3px 9px;background:#fff;color:#000;border:3px solid #000;outline:2px solid #fff;font:700 15px "Microsoft JhengHei",sans-serif;white-space:nowrap}
+.fx #tag{left:auto;right:58px} .fy #tag{top:auto;bottom:44px}
+</style></head>
+<body><div id="all">
+<svg width="92" height="92" viewBox="0 0 92 92" fill="none">
+<g stroke="#fff" stroke-width="7"><circle cx="28" cy="28" r="22"/><circle cx="28" cy="28" r="13"/></g>
+<g stroke="#000" stroke-width="3"><circle cx="28" cy="28" r="22"/><circle cx="28" cy="28" r="13" stroke-dasharray="5 4"/></g>
+<path d="M28 28 L36 72 L47 58 L64 57 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<path d="M28 28 L36 72 L47 58 L64 57 Z" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+</svg>
+<div id="tag">小桌</div></div>
+<script src="pointer.js"></script>
+</body></html>

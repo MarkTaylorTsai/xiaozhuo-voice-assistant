@@ -1,0 +1,108 @@
+{
+  "name": "xiaozhuo-desktop",
+  "productName": "XiaoZhuoDesktop",
+  "version": "1.0.0",
+  "description": "小桌桌面版（Windows、Mac）",
+  "main": "src/main.js",
+  "private": true,
+  "author": "XiaoZhuo contributors",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/apitest.js",
+    "selftest": "electron . --self-test",
+    "icons": "electron scripts/make-icons.js",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "bash scripts/build-mac.sh",
+    "prestart": "node ../assistant/scripts/ensure-electron.mjs .",
+    "predist:win": "node ../assistant/scripts/ensure-electron.mjs . && node ../packaging/patch-nsis.mjs ."
+  },
+  "dependencies": {
+    "jsqr": "1.4.0",
+    "ws": "8.18.3"
+  },
+  "devDependencies": {
+    "electron": "43.8.10",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "io.github.xiaozhuo.desktop",
+    "productName": "XiaoZhuoDesktop",
+    "executableName": "XiaoZhuoDesktop",
+    "copyright": "MIT License",
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "build/tray.png",
+      "build/trayTemplate.png",
+      "build/trayTemplate@2x.png",
+      "package.json"
+    ],
+    "protocols": [
+      {
+        "name": "XiaoZhuo pairing",
+        "schemes": [
+          "xiaozhuoapp"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "../dist/desktop",
+      "buildResources": "build"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "小桌桌面版",
+      "uninstallDisplayName": "小桌桌面版",
+      "artifactName": "XiaoZhuo-Desktop-Setup-${version}.${ext}",
+      "include": "../packaging/installer-desktop.nsh",
+      "installerLanguages": [
+        "zh_TW",
+        "en_US"
+      ]
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "NSScreenCaptureUsageDescription": "掃描螢幕上小桌的配對 QR code。",
+        "LSUIElement": false
+      },
+      "artifactName": "XiaoZhuo-Desktop-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "XiaoZhuo Desktop ${version}"
+    },
+    "extraFiles": [
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE-XiaoZhuo.txt"
+      },
+      {
+        "from": "../THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "../packaging/third-party-desktop.txt",
+        "to": "third-party-licenses.txt"
+      }
+    ]
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/MarkTaylorTsai/xiaozhuo-voice-assistant"
+}

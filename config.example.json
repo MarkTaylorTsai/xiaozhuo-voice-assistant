@@ -1,0 +1,17 @@
+{
+  "userName": "",
+  "hotkey": "Control+Alt+J",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "confirm": "ask",
+  "confirmControl": true,
+  "observe": false,
+  "wakeWord": false,
+  "onlineVoice": false,
+  "autoStart": false,
+  "terms": ["小桌", "GitHub"],
+  "localModel": "Xenova/whisper-small",
+  "remoteAsr": { "enabled": false, "host": "", "key": "", "tokenFile": "", "model": "" },
+  "line": { "enabled": false },
+  "phone": { "enabled": false, "publicUrl": "" }
+}

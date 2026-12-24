@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>小桌需要登入</title>
+<link rel="stylesheet" href="cred.css">
+</head>
+<body>
+<main>
+  <h1 id="title">小桌需要登入</h1>
+  <p id="service" class="service"></p>
+  <p id="reason" class="reason"></p>
+  <form id="form" autocomplete="off">
+    <div id="fields"></div>
+    <button type="submit" id="save" class="primary">儲存並讓小桌登入</button>
+  </form>
+  <div id="third" class="third" hidden>
+    <p class="or">或者</p>
+    <div id="providers"></div>
+  </div>
+  <button type="button" id="decline" class="plain">這次不要</button>
+  <p class="note">值會用 Windows DPAPI 加密存在這台電腦，名稱是 <b id="name"></b>。小桌只能把它填進輸入框，看不到內容。<span id="phone"></span></p>
+  <p id="msg" class="msg" role="status"></p>
+</main>
+<script src="cred.js"></script>
+</body>
+</html>

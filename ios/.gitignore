@@ -1,0 +1,7 @@
+build/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.DS_Store
+tests/share-ui/ShareUITest.xcodeproj/
+tests/cred-ui/CredUITest.xcodeproj/

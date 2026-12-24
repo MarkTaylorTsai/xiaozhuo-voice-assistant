@@ -1,0 +1,40 @@
+{
+  "name": "xiaozhuo-assistant",
+  "productName": "XiaoZhuo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "小桌：Windows 語音助理",
+  "main": "main.mjs",
+  "license": "MIT",
+  "scripts": {
+    "prestart": "node scripts/ensure-electron.mjs",
+    "start": "electron .",
+    "test": "node test/run.mjs",
+    "predist": "node scripts/ensure-electron.mjs && node ../packaging/patch-nsis.mjs .",
+    "dist": "electron-builder --config builder.json --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@huggingface/transformers": "4.3.2",
+    "msedge-tts": "2.1.1",
+    "onnxruntime-node": "1.30.0",
+    "opencc-js": "1.4.2",
+    "qrcode": "1.5.4",
+    "sharp": "file:stubs/sharp",
+    "ws": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "electron": "43.8.10",
+    "electron-builder": "25.1.8"
+  },
+  "author": "XiaoZhuo contributors",
+  "homepage": "https://github.com/MarkTaylorTsai/xiaozhuo-voice-assistant",
+  "overrides": {
+    "sharp": "$sharp"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

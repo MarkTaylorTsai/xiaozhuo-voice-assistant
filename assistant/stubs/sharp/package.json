@@ -1,0 +1,1 @@
+{ "name": "sharp", "version": "0.35.6", "description": "空殼：語音辨識用不到圖片處理，所以不裝真的 sharp（也就不用帶著 LGPL 的 libvips）", "main": "index.js", "license": "MIT" }
